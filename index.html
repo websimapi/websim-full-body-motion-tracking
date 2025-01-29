@@ -1,0 +1,31 @@
+<html>
+<head>
+  <title>Full Body Motion Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <video id="webcam" autoplay playsinline></video>
+    <canvas id="output"></canvas>
+    
+    <div class="controls">
+      <button id="startBtn">Start Tracking</button>
+      <div class="stats">
+        <div>FPS: <span id="fps">0</span></div>
+        <div>Confidence: <span id="confidence">0%</span></div>
+      </div>
+    </div>
+
+    <div class="pose-container">
+      <svg id="skeleton" viewBox="0 0 640 480">
+        <!-- Skeleton lines will be drawn here -->
+      </svg>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+  <script src="tracker.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
